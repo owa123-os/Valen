@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+/* hearts rain */
+.heart{
+    position:absolute;
+    color:white;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh)}
+    to{transform:translateY(110vh)}
+}
+
+/* card */
+.card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+    width:340px;
+    z-index:2;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    text-align:center;
+    margin-top:15px;
+    width:80%;
+    outline:none;
+}
+
+.buttons{
+    margin-top:20px;
+    position:relative;
+    height:120px;
+}
+
+button{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.yes{ background:white; color:#ff4d6d; }
+.no{
+    background:#333;
+    color:white;
+    position:absolute;
+    left:180px;
+}
+
+button:hover{ transform:scale(1.1); }
+</style>
+</head>
+<body>
+
+<!-- heart rain -->
+<script>
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    h.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="card" id="card">
+    <h2>Enter Your Name 💌</h2>
+    <input id="name" placeholder="Your name here">
+
+    <br><br>
+    <button onclick="start()">Continue ❤️</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8a0a0a6c9.mp3">
+</audio>
+
+<script>
+
+function start(){
+let name=document.getElementById("name").value || "Love";
+
+document.getElementById("music").play();
+
+document.getElementById("card").innerHTML=`
+<h2 id="text"></h2>
+
+<div class="buttons">
+<button class="yes" onclick="yesClick('${name}')">Yes 😍</button>
+<button class="no" id="noBtn">No 😢</button>
+</div>
+`;
+
+typeText(`Will you be my Valentine, ${name}? 💖`);
+
+moveNo();
+}
+
+/* typing effect */
+function typeText(text){
+let i=0;
+let speed=50;
+function typing(){
+if(i<text.length){
+document.getElementById("text").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}}
+typing();
+}
+
+/* moving no button */
+function moveNo(){
+document.getElementById("noBtn").addEventListener("mouseover",function(){
+this.style.left=Math.random()*200+"px";
+this.style.top=Math.random()*80+"px";
+});
+
+/* click no */
+document.getElementById("noBtn").addEventListener("click",function(){
+document.getElementById("card").innerHTML=`
+<h2>Oh no 😭</h2>
+<p>You broke my heart 💔<br>But I'll still love you forever ❤️</p>
+<button onclick="location.reload()">Restart 💞</button>
+`;
+});
+}
+
+/* yes click */
+function yesClick(name){
+document.getElementById("card").innerHTML=`
+<h2>Yayyyy ${name}! 😍💖</h2>
+<p>You just made me the happiest person alive ❤️</p>
+<p>I promise to make you smile every day 💕</p>
+<button onclick="location.reload()">Again 💘</button>
+`;
+}
+</script>
+
+</body>
+</html>
